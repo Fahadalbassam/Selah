@@ -56,7 +56,7 @@ if (INSTANCE) {
     process.env[`SELAH_PORT_${name}`] = String(P(port));
   }
 }
-const COMPOSE = ["compose", "-p", PROJECT, "-f", "docker-compose.yml", "-f", "docker-compose.test.yml", ...(INSTANCE ? ["-f", "docker-compose.instance.yml"] : [])];
+const COMPOSE = ["compose", "-p", PROJECT, "-f", "docker-compose.yml", "-f", "docker-compose.test.yml", ...(INSTANCE ? ["-f", "docker-compose.instance.yml"] : []), ...(process.env.SELAH_GPU === "1" ? ["-f", "docker-compose.gpu.yml"] : [])];
 const APP_URL = `http://localhost:${P(3000)}`;
 const MAIL_URL = `http://localhost:${P(8025)}`;
 

@@ -24,6 +24,7 @@ The first run downloads the containers and, for the assistant, the search model 
 - `--fresh` deletes only the local database and stored files, then loads the walkthrough again. The downloaded AI model is kept.
 - `--no-ai` starts without the assistant (lighter on memory).
 - Uploads are stored without a virus scan here. `npm run dev:local -- --full` is the setup with the scanner.
+- **Faster answers on an NVIDIA GPU:** set `SELAH_GPU=1` for every command (PowerShell: `$env:SELAH_GPU="1"`). The local model then runs on the graphics card (needs a current NVIDIA driver and Docker Desktop with WSL 2). On a laptop RTX 4060 an answer takes seconds instead of about two minutes.
 - To go back to the developers' sample data: `npm run reset:local` then `npm run dev:local` (reset also deletes the downloaded models).
 
 All dates are relative to the day you load the data: "overdue" means overdue on that day. If you show it a week later, run `--fresh` first.
