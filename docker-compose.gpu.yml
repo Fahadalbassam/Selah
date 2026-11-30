@@ -1,0 +1,9 @@
+# Optional: run the local model on an NVIDIA GPU.
+# Used only when SELAH_GPU=1 is set for npm run walkthrough / dev:local / stop:local.
+# Needs a current NVIDIA driver and Docker Desktop with the WSL 2 engine.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
