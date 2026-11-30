@@ -454,7 +454,8 @@ async function dev(flags, { walkthrough = false } = {}) {
     ...(INSTANCE ? { PORT: String(P(3000)) } : {}),
     // The web app masks names before a hosted model sees them (docs/assistant.md), so it must know which kind runs.
     // The root .env sets it for the AI service; apps/web/.env.local keeps its own when the root has none.
-    ...(root.LLM_PROVIDER ? { LLM_PROVIDER: root.LLM_PROVIDER } : {}),
+    // A value set in the shell wins, as it does for Docker Compose, so both sides agree.
+    ...((process.env.LLM_PROVIDER || root.LLM_PROVIDER) ? { LLM_PROVIDER: process.env.LLM_PROVIDER || root.LLM_PROVIDER } : {}),
     ...(root.AI_MASKING ? { AI_MASKING: root.AI_MASKING } : {}),
     ...(walkthrough ? { PDF_SERVICE_URL: `http://localhost:${P(3001)}`, WALKTHROUGH_PASSWORD: root.WALKTHROUGH_PASSWORD || WALKTHROUGH_PASSWORD } : {}),
   };
